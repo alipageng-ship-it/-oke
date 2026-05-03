@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta UMKM | Lokal-Pedia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* Simulasi Background Peta (Bisa diganti Google Maps API nanti) */
+        .map-bg {
+            background-image: url('https://api.mapbox.com/styles/v1/mapbox/streets-v11/static/106.8271, -6.1751,14,0/400x800?access_token=YOUR_TOKEN_HERE');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Animasi Pin Berdenyut */
+        .pulse {
+            box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+            animation: pulse-orange 2s infinite;
+        }
+        @keyframes pulse-orange {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 h-screen flex flex-col overflow-hidden">
+
+    <div class="absolute top-4 left-0 right-0 z-20 px-4">
+        <div class="max-w-md mx-auto relative">
+            <div class="bg-white flex items-center p-3 rounded-2xl shadow-xl border border-gray-100">
+                <i class="fas fa-search text-gray-400 ml-2"></i>
+                <input type="text" placeholder="Cari sate, penjahit, atau warung..." class="flex-1 px-4 text-sm focus:outline-none">
+                <div class="w-8 h-8 bg-orange-100 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-sliders-h text-orange-600 text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-1 map-bg relative">
+        
+        <div class="absolute top-1/3 left-1/4 text-center">
+            <div class="bg-orange-500 w-10 h-10 rounded-full flex items-center justify-center text-white border-2 border-white shadow-lg pulse">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <span class="bg-white px-2 py-1 rounded-md text-[10px] font-bold shadow-md mt-1 block">Bakso Mas Bejo</span>
+        </div>
+
+        <div class="absolute top-1/2 right-1/4 text-center">
+            <div class="bg-blue-500 w-10 h-10 rounded-full flex items-center justify-center text-white border-2 border-white shadow-lg">
+                <i class="fas fa-cut"></i>
+            </div>
+            <span class="bg-white px-2 py-1 rounded-md text-[10px] font-bold shadow-md mt-1 block">Rapi Tailor</span>
+        </div>
+
+        <div class="absolute bottom-64 right-4">
+            <div class="bg-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg text-blue-600">
+                <i class="fas fa-location-crosshairs text-xl"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-t-[32px] p-6 shadow-[0_-10px_20px_rgba(0,0,0,0.1)] z-30">
+        <div class="max-w-md mx-auto">
+            <div class="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-6"></div>
+            
+            <div class="flex gap-4">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80" class="w-24 h-24 rounded-2xl object-cover">
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h3 class="font-bold text-lg text-gray-800">Pizza Home Made Ibu Ani</h3>
+                        <i class="far fa-heart text-gray-300"></i>
+                    </div>
+                    <div class="flex items-center gap-1 text-orange-500 text-xs mt-1">
+                        <i class="fas fa-star"></i>
+                        <span class="font-bold text-gray-700">4.8</span>
+                        <span class="text-gray-400 font-normal">(120 ulasan)</span>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2"><i class="fas fa-map-marker-alt mr-1"></i> Jl. Mawar No. 12 (150m)</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button class="bg-orange-100 text-orange-600 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                    <i class="fas fa-directions"></i> Rute
+                </button>
+                <button class="bg-orange-500 text-white py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-200">
+                    <i class="fab fa-whatsapp"></i> Chat Penjual
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
